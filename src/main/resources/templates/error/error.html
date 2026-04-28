@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"/><title>Error</title><link rel="stylesheet" th:href="@{/css/style.css}"/></head>
+<body style="display:flex;align-items:center;justify-content:center;min-height:100vh;background:var(--bg)">
+  <div class="card" style="max-width:480px;text-align:center;padding:48px">
+    <div style="font-size:3rem;margin-bottom:12px">⚠️</div>
+    <h2 th:text="${errorTitle}   ?: 'Error'" style="margin-bottom:12px"></h2>
+    <p  th:text="${errorMessage} ?: 'Something went wrong.'" style="color:var(--muted);margin-bottom:24px"></p>
+    <a href="/" class="btn btn-primary">Go Home</a>
+  </div>
+</body>
+</html>

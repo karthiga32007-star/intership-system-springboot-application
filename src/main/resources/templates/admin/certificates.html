@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Certificates – Admin</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<!-- NAVBAR -->
+<nav class="navbar">
+  <span class="brand">🎓 Internship Management</span>
+  <div class="nav-right">
+    <span>👤 <span sec:authentication="name">Admin</span></span>
+    <form th:action="@{/logout}" method="post" style="display:inline">
+      <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+      <button type="submit" class="logout-btn">Logout</button>
+    </form>
+  </div>
+</nav>
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-heading">Main Menu</div>
+  <div class="nav-item"><a class="nav-link "  th:href="@{/admin/dashboard}">  <span class="icon">🏠</span> Dashboard</a></div>
+  <div class="nav-item"><a class="nav-link "  th:href="@{/admin/students}">   <span class="icon">👩‍🎓</span> Students</a></div>
+  <div class="nav-item"><a class="nav-link " th:href="@{/admin/mentors}">    <span class="icon">👨‍🏫</span> Mentors</a></div>
+  <div class="nav-item"><a class="nav-link " th:href="@{/admin/companies}">  <span class="icon">🏢</span> Companies</a></div>
+  <div class="nav-item"><a class="nav-link "  th:href="@{/admin/internships}"><span class="icon">📋</span> Internships</a></div>
+  <div class="sidebar-heading">Records</div>
+  <div class="nav-item"><a class="nav-link " th:href="@{/admin/attendance}"> <span class="icon">📅</span> Attendance</a></div>
+  <div class="nav-item"><a class="nav-link active" th:href="@{/admin/certificates}"><span class="icon">🏆</span> Certificates</a></div>
+  <div class="nav-item"><a class="nav-link " th:href="@{/admin/evaluations}"><span class="icon">⭐</span> Evaluations</a></div>
+  <div class="nav-item"><a class="nav-link " th:href="@{/admin/reports}">    <span class="icon">📝</span> Reports</a></div>
+</aside>
+<main class="main-content">
+  <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+  <div th:if="${error}"   class="alert alert-danger"  th:text="${error}"></div>
+
+<div class="section-header"><h2 class="page-title" style="margin:0">🏆 Certificates</h2></div>
+<div class="grid-2">
+  <div class="card">
+    <h3 style="margin-bottom:16px">Issue Certificate</h3>
+    <form th:action="@{/admin/certificates/save}" method="post" th:object="${newCert}">
+      <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+      <div class="form-group"><label>Certificate ID *</label><input type="text" th:field="*{certificateId}" placeholder="e.g. CERT001" required/></div>
+      <div class="form-group"><label>Student Name *</label><input type="text" th:field="*{studentName}" placeholder="Student full name" required/>
+        <div class="field-error" th:if="${#fields.hasErrors('studentName')}" th:errors="*{studentName}"></div></div>
+      <div class="form-group"><label>Internship Title *</label><input type="text" th:field="*{internshipTitle}" placeholder="Internship title" required/>
+        <div class="field-error" th:if="${#fields.hasErrors('internshipTitle')}" th:errors="*{internshipTitle}"></div></div>
+      <button type="submit" class="btn btn-success">🏆 Issue Certificate</button>
+    </form>
+  </div>
+  <div class="card">
+    <h3 style="margin-bottom:16px">All Certificates</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Cert ID</th><th>Student</th><th>Internship</th><th>Issued Date</th></tr></thead>
+        <tbody>
+          <tr th:each="c : ${certificates}">
+            <td th:text="${c.certificateId}"></td>
+            <td th:text="${c.studentName}"></td>
+            <td th:text="${c.internshipTitle}"></td>
+            <td><span class="badge badge-success" th:text="${c.issuedDate}"></span></td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(certificates)}"><td colspan="4" style="text-align:center;color:var(--muted)">No certificates yet</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</main></body></html>
